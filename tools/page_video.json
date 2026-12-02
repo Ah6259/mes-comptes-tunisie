@@ -1,0 +1,39 @@
+{
+ "site": "https://comptes.clicvia.com/",
+ "logo": "assets/icons/icon.svg",
+ "defaut": "fr",
+ "modele": "a-propos/index.html",
+ "plan": false,
+ "adresses": {
+  "ar": "ar/"
+ },
+ "nom": {
+  "fr": "Mes comptes",
+  "ar": "حساباتي"
+ },
+ "partager": {
+  "fr": "Partager la vidéo",
+  "ar": "شارك الفيديو"
+ },
+ "pages": [
+  {
+   "chemin": "video/",
+   "video": "presentation",
+   "couverture": "couverture.jpg",
+   "apercu": "apercu-video.jpg",
+   "site": "",
+   "titre": {
+    "fr": "Vidéo de présentation",
+    "ar": "الفيديو التقديمي"
+   },
+   "description": {
+    "fr": "Vidéo de présentation : revenus, dépenses, impôt et rappels sur le téléphone ; partage des factures STEG et SONEDE ; vos chiffres restent dans votre téléphone.",
+    "ar": "فيديو تقديمي: المداخيل والمصاريف والضريبة والتذكيرات على الهاتف؛ تقسيم فواتير الستاغ والصوناد؛ أرقامك تبقى في هاتفك."
+   },
+   "bouton": {
+    "fr": "Ouvrir le site",
+    "ar": "افتح الموقع"
+   }
+  }
+ ]
+}

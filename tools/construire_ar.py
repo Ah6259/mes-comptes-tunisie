@@ -27,6 +27,7 @@ COMMUN = [
     ("<span>Calculs indicatifs : vérifiez votre impôt avec votre comptable ou l'administration fiscale. © Mes comptes, tous droits réservés.</span>",
      "<span>حسابات تقريبية: تثبّت من ضريبتك مع محاسبك أو لدى إدارة الجباية. © حساباتي، جميع الحقوق محفوظة.</span>"),
     (">Comment fonctionne le site ?</a>", ">كيف يعمل الموقع؟</a>"),
+    (">Vidéo de présentation</a>", ">الفيديو التقديمي</a>"),   # 02/12/2026 : lien vers la page vidéo (ar/video/)
     (">Votre avis</a>", ">رأيك</a>"),
     (">Tous nos services : clicvia.com</a>", ">كل خدماتنا: clicvia.com</a>"),
     ('href="https://clicvia.com/confidentialite/" rel="noopener">Confidentialité</a>', 'href="https://clicvia.com/ar/confidentialite/" rel="noopener">الخصوصية</a>'),

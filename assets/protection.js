@@ -57,3 +57,21 @@ window.goatcounter.path = function (p) { return /\.github\.io$/.test(location.ho
     if ("serviceWorker" in navigator && location.protocol === "https:" && document.querySelector('link[rel="manifest"]')) navigator.serviceWorker.register(racine + "sw.js", { scope: racine || "./" }).catch(() => {});
   } catch (e) {}
 })();
+
+/* Page vidéo (02/12/2026) : le bouton « Partager la vidéo » partage le LIEN de la page vidéo (jamais le fichier) :
+   menu de partage du téléphone, sinon WhatsApp. Texte dans la langue de la page. */
+(function () {
+  document.addEventListener("click", function (e) {
+    var el = e.target && (e.target.nodeType === 1 ? e.target : e.target.parentElement);
+    var b = el && el.closest && el.closest("[data-partager-video]");
+    if (!b) return;
+    e.preventDefault();
+    var c = document.querySelector('link[rel="canonical"]'), url = c ? c.href : location.href;
+    var ar = document.documentElement.lang === "ar";
+    var titre = ar ? "حساباتي — الفيديو التقديمي" : "Mes comptes — vidéo de présentation";
+    var texte = ar ? "المداخيل والمصاريف والضريبة والتذكيرات على الهاتف:" : "Revenus, dépenses, impôt et rappels sur le téléphone :";
+    var wa = function () { window.open("https://wa.me/?text=" + encodeURIComponent(texte + " " + url), "_blank", "noopener"); };
+    if (navigator.share) navigator.share({ title: titre, text: texte, url: url }).catch(function (x) { if (!x || x.name !== "AbortError") wa(); });
+    else wa();
+  });
+})();

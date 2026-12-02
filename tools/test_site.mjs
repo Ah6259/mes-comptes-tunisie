@@ -1,6 +1,6 @@
 // Tests de Mes comptes (faux navigateur jsdom) — à lancer après chaque modification :  node tools/test_site.mjs
 // Accepte un dossier en argument pour tester une copie sabotée.
-import { readFileSync, existsSync } from "fs";
+import { readFileSync, existsSync, statSync } from "fs";
 import { createRequire } from "module";
 import { fileURLToPath } from "url";
 import { dirname, join, resolve } from "path";
@@ -355,6 +355,22 @@ for (const f of ["index.html", "ar/index.html"]) {
   const mots = s.split(" ").filter(Boolean).length;
   check(`${f} : ${mots} mots lisibles sans JavaScript (120 au moins, pour Google et les IA ; l’arabe dit la même chose en moins de mots)`, mots >= 120);
 }
+
+// Vidéo de présentation (02/12/2026, contrôle complet point 10) : pages video/ (FR) et ar/video/ (AR) faites par tools/page_video.py
+// (outil vidéos d'Ahmed), lecteur de la vidéo, bouton « Partager la vidéo » (protection.js), lien dans le pied des 4 pages, hors du plan réduit
+for (const [f, r, lien] of [["video/index.html", "../", "fr"], ["ar/video/index.html", "../../", "ar"]]) {
+  const h = existsSync(join(root, f)) ? readFileSync(join(root, f), "utf8") : "";
+  check(`${f} : lecteur de la vidéo (${r}assets/video/presentation.mp4), bouton « Partager la vidéo », canonique`,
+    h.includes(`src="${r}assets/video/presentation.mp4"`) && h.includes("data-partager-video") && h.includes(`<link rel="canonical" href="https://comptes.clicvia.com/${f.replace("index.html", "")}">`)
+    && h.includes(lien === "ar" ? 'lang="ar"' : 'lang="fr"'));
+}
+check("vidéo presentation.mp4 (≤ 8 Mo), couverture et aperçu présents", existsSync(join(root, "assets/video/presentation.mp4")) && statSync(join(root, "assets/video/presentation.mp4")).size <= 8e6
+  && existsSync(join(root, "assets/video/couverture.jpg")) && existsSync(join(root, "assets/video/apercu-video.jpg")));
+check("lien « Vidéo de présentation » dans le pied de l'accueil et de À propos (FR + AR)", ["index.html", "a-propos/index.html", "ar/index.html", "ar/a-propos/index.html"]
+  .every(f => /<a href="(\.\.\/)?video\/">(Vidéo de présentation|الفيديو التقديمي)<\/a>/.test(readFileSync(join(root, f), "utf8"))));
+check("Partager la vidéo : programme dans protection.js ; service worker sans vidéo en cache ; page vidéo hors du plan du site",
+  /data-partager-video/.test(readFileSync(join(root, "assets/protection.js"), "utf8")) && /\.mp4\$\/i\.test/.test(readFileSync(join(root, "sw.js"), "utf8"))
+  && !readFileSync(join(root, "sitemap.xml"), "utf8").includes("video/"));
 
 console.log(`\n${erreurs ? erreurs + " PROBLÈME(S)" : "TOUT PASSE"} (${total} vérifications)`);
 process.exit(erreurs ? 1 : 0);
