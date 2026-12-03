@@ -77,7 +77,9 @@ def vrai_plan(memoire):
     xml = open(os.path.join(RACINE, "sitemap.xml"), encoding="utf-8").read()
     base = lastmod.base_du_plan(xml)
     paires = re.findall(r"<loc>([^<]+)</loc>\s*(?:<lastmod>([^<]*)</lastmod>)?", xml)
-    auj = dt.date.today().isoformat()
+    # 03/12/2026 : les pages sont datées à l'heure de Tunis (UTC+1, sans heure d'été) ; GitHub tourne en UTC :
+    # une page faite à 00h30 à Tunis portait le « jour de demain » vu par GitHub. On prend le plus tardif des deux.
+    auj = max(dt.date.today(), (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=1)).date()).isoformat()
     mem = lastmod.lire_memoire(os.path.join(RACINE, memoire))
     verifier(paires, "plan du site vide")
     dates = [d for _, d in paires]
