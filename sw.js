@@ -2,11 +2,11 @@
    cache pour les fichiers avec ?v= ; hors connexion, la page en cache s'ouvre quand même (les chiffres sont dans le téléphone).
    Une adresse par langue (21/11/2026) : la page arabe ar/ est servie de la même façon (hors connexion : ar/ en cache).
    On ne touche qu'à NOS caches (origine partagée avec les autres sites d'Ahmed). */
-const CACHE_VERSION = "20261202a";
+const CACHE_VERSION = "20261205a";
 const CACHE = "mes-comptes-" + CACHE_VERSION;
 const PORTEE = new URL("./", self.location).pathname;
 
-self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "ar/", "ar/manifest.webmanifest", "assets/style.css?v=20261202a", "assets/app.js?v=20261202a", "assets/protection.js?v=20261202a", "assets/icons/icon.svg"]).catch(() => {}))); });
+self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "ar/", "ar/manifest.webmanifest", "assets/style.css?v=20261205a", "assets/app.js?v=20261205a", "assets/protection.js?v=20261205a", "assets/icons/icon.svg"]).catch(() => {}))); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith("mes-comptes-") && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim()));
 });

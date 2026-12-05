@@ -372,5 +372,15 @@ check("Partager la vidéo : programme dans protection.js ; service worker sans v
   /data-partager-video/.test(readFileSync(join(root, "assets/protection.js"), "utf8")) && /\.mp4\$\/i\.test/.test(readFileSync(join(root, "sw.js"), "utf8"))
   && !readFileSync(join(root, "sitemap.xml"), "utf8").includes("video/"));
 
+// ---- DESIGN.1 (§ 77, 05/12/2026) : liens du pied d'au moins 24 px sans chevauchement, sous-titre de l'en-tête jamais coupé par « … »
+{
+  const css = readFileSync(join(root, "assets/style.css"), "utf8");
+  const pied = css.match(/\.pied a\{display:inline-block;padding:(\d+)px 0;line-height:([\d.]+)\}/);
+  check("DESIGN.1 : liens du pied en bloc avec marge (≥ 24 px à toucher, plus de lien posé sur celui d'en dessous)", !!pied && +pied[1] * 2 + 13 * +pied[2] >= 24);
+  const i = css.lastIndexOf(".logo .petit{");
+  check("DESIGN.1 : sous-titre de l'en-tête « Revenus, dépenses, impôt et rappels » jamais coupé par « … » (dernière règle : il passe à la ligne)",
+    i > 0 && /^\.logo \.petit\{white-space:normal;overflow:visible;text-overflow:clip/.test(css.slice(i)));
+}
+
 console.log(`\n${erreurs ? erreurs + " PROBLÈME(S)" : "TOUT PASSE"} (${total} vérifications)`);
 process.exit(erreurs ? 1 : 0);

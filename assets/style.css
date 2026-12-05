@@ -248,3 +248,8 @@ html[lang="ar"] input.num{text-align:right}
 .btn-video-site{display:block;max-width:360px;margin:0 auto 12px;padding:16px;border-radius:14px;background:#0E6B5C;color:#fff;font-weight:800;font-size:1.15rem;text-decoration:none}
 .btn-video-partager{display:block;width:100%;max-width:360px;margin:0 auto;padding:13px;border-radius:14px;border:2px solid #0E6B5C;background:#fff;color:#0E6B5C;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit}
 .btn-video-son{display:block;margin:0 auto 14px;padding:10px 16px;border-radius:999px;border:1px solid #0E6B5C;background:#fff;color:#0E6B5C;font-weight:700;cursor:pointer;font-family:inherit}
+/* DESIGN.1 (§ 77, 05/12/2026, grille UI UX Pro Max, comme voiture.clicvia.com) :
+   sous-titre de l'en-tête jamais coupé par « … » (il passe à la ligne au téléphone) ;
+   liens du pied de page : au moins 24 px à toucher et plus aucun lien posé sur celui de la ligne d'en dessous. */
+@media (max-width:420px){.logo .petit{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}}
+.pied a{display:inline-block;padding:10px 0;line-height:1.3}

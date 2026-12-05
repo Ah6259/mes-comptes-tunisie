@@ -116,3 +116,7 @@ fiscales et l'abattement sur les loyers sur les textes officiels ; Search Consol
   de chaque page (outil COMMUN `tools/lastmod.py`, empreinte du contenu sans menus, pied, scripts, ?v= ni dates, gardée dans
   `tools/lastmod.json`) ; `--verifier` contrôle aussi les dates. Test : `python tools/test_lastmod.py tools/lastmod.json` (tests.yml).
   À propos : 22/11 (dernière vraie modification) au lieu de 21/11. Aucune page maigre (4 adresses).
+- **05/12/2026 — DESIGN.1 (§ 77, une amélioration = tous les sites ; modèle voiture.clicvia.com)** : sous-titre de l'en-tête « Revenus, dépenses, impôt et
+  rappels » plus jamais coupé par « … » au téléphone (il passe à la ligne) ; liens du pied de page en bloc avec 10 px de marge (≈ 37 px à toucher au lieu de 18,
+  plus aucun lien posé sur celui de la ligne d'en dessous). Bloc « DESIGN.1 » de fin d'assets/style.css ; 2 tests « DESIGN.1 » dans tools/test_site.mjs (vérifiés
+  par sabotage). Version 20261205a (index.html, a-propos, video, ar/, sw.js). Contrôle `audit_accueils.mjs` (projets-ahmed) : 0 défaut, FR et AR.
