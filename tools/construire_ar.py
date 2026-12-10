@@ -16,11 +16,13 @@ import sys
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = "https://comptes.clicvia.com/"
 POLICE_AR = "&family=Noto+Sans+Arabic:wght@400;600;700;800"
-BTN_AR = ('<a class="langue-btn" href="{h}" hreflang="fr" lang="fr" title="Lire cette page en français">'
+BTN_AR = ('<a class="langue-btn" href="{h}" hreflang="fr" rel="alternate" lang="fr" title="Lire cette page en français">'
           '<span class="lb-long">Français</span><span class="lb-court" aria-hidden="true">Fr</span></a>')
 
 # en-tête, pied et onglets communs aux deux pages
 COMMUN = [
+    # LANGUES.LIENS (10/12/2026) : Bing lit d'abord content-language et <html lang>
+    ('<meta http-equiv="content-language" content="fr">', '<meta http-equiv="content-language" content="ar">'),
     ('<span class="doux petit">Revenus, dépenses, impôt et rappels</span>', '<span class="doux petit">المداخيل والمصاريف والضريبة والتذكيرات</span>'),
     ("<span>Vos chiffres restent dans votre téléphone : rien n'est envoyé. Pensez à faire une sauvegarde (menu Plus).</span>",
      "<span>أرقامك تبقى في هاتفك: لا يُرسَل أي شيء. لا تنسَ حفظ نسخة احتياطية (قسم «المزيد»).</span>"),
@@ -37,7 +39,7 @@ COMMUN = [
 ACCUEIL = [
     ('<html lang="fr" translate="no" data-langue-fixe="fr" data-autre-langue="ar/" data-racine="">',
      '<html lang="ar" dir="rtl" translate="no" data-langue-fixe="ar" data-autre-langue="../" data-racine="../">'),
-    ("<title>Mes comptes : revenus, dépenses, impôt et rappels (gratuit 3 mois)</title>",
+    ("<title>Mes comptes : revenus, dépenses, impôt et rappels</title>",
      "<title>حساباتي: المداخيل والمصاريف والضريبة والتذكيرات (مجاني 3 أشهر)</title>"),
     ('<meta name="description" content="Notez vos loyers, salaire et dépenses (STEG, SONEDE, école, essence…), recevez les rappels sur le téléphone, calculez votre impôt. Gratuit 3 mois.">',
      '<meta name="description" content="سجّل الكراء والأجرة والمصاريف (الستاغ، الصوناد، المدرسة، البنزين…)، واستقبل التذكيرات على هاتفك، واحسب ضريبتك. مجاني لمدة 3 أشهر.">'),

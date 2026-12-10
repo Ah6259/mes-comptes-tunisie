@@ -289,6 +289,16 @@ for (const p of ["index.html", "a-propos/index.html"]) {
     check(`${fr} ↔ ${ar} : bouton de langue = vrai lien vers l'autre adresse (jamais data-l)`, /hreflang="ar"/.test(bf) && /hreflang="fr"/.test(ba)
       && new URL(bf.match(/href="([^"]+)"/)[1], "https://comptes.clicvia.com/" + uFr).href === "https://comptes.clicvia.com/" + uAr
       && new URL(ba.match(/href="([^"]+)"/)[1], "https://comptes.clicvia.com/" + uAr).href === "https://comptes.clicvia.com/" + uFr && !/data-l=/.test(hf + ha));
+    // LANGUES.LIENS (10/12/2026, Bing montrait la page d'une langue aux recherches de l'autre) : content-language = <html lang>, lien
+    //   <a hreflang rel="alternate"> lisible sans script vers l'autre langue, titre <= 60 (70 en arabe) sans « … », description 40-155
+    for (const [h, lang, autre, u, uAutre] of [[hf, "fr", "ar", uFr, uAr], [ha, "ar", "fr", uAr, uFr]]) {
+      const liens = [...h.replace(/<head[\s\S]*?<\/head>/, "").matchAll(/<a\b[^>]*>/g)].map(m => m[0]).filter(a => a.includes(`hreflang="${autre}"`) && /\brel="alternate"/.test(a)
+        && new URL((a.match(/\shref="([^"]*)"/) || [, "#"])[1], "https://comptes.clicvia.com/" + u).href === "https://comptes.clicvia.com/" + uAutre);
+      const ti = t(h).replace(/&amp;/g, "&"), de = dsc(h).replace(/&amp;/g, "&");
+      check(`LANGUES.LIENS ${lang}/${u} : content-language ${lang}, lien <a hreflang="${autre}" rel="alternate">, titre ${ti.length} (≤ ${lang === "ar" ? 70 : 60}), description ${de.length} (40-155)`,
+        h.includes(`<meta http-equiv="content-language" content="${lang}">`) && h.includes(`<html lang="${lang}"`) && liens.length > 0
+        && ti.length <= (lang === "ar" ? 70 : 60) && !/…|\.\.\./.test(ti) && de.length >= 40 && de.length <= 155);
+    }
     check(`${fr} : une seule langue (aucun mot arabe hors du bouton de langue)`, !AR_RE.test(visible(hf)));
     const lat = latins(visible(ha));
     check(`${ar} : une seule langue (aucun mot français) ${lat.slice(0, 8).join(", ")}`, lat.length === 0);
@@ -297,6 +307,12 @@ for (const p of ["index.html", "a-propos/index.html"]) {
   check("ar/a-propos : titre « كيف يعمل الموقع؟ », lien dans le pied de page de ar/", /<h1>كيف يعمل الموقع؟<\/h1>/.test(lire("ar/a-propos/index.html")) && /href="a-propos\/">كيف يعمل الموقع؟<\/a>/.test(lire("ar/index.html")));
   const sm = lire("sitemap.xml");
   check("plan du site : pages FR et AR, avec leurs hreflang", ["", "ar/", "a-propos/", "ar/a-propos/"].every(u => sm.includes(`<loc>https://comptes.clicvia.com/${u}</loc>`)) && /hreflang="ar"/.test(sm));
+  // LANGUES.LIENS (10/12/2026) : chaque <url> des deux langues porte xhtml:link fr / ar / x-default = les adresses du <head>
+  check("LANGUES.LIENS : plan du site avec xmlns:xhtml et xhtml:link fr / ar / x-default pour chaque page des deux langues",
+    sm.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"') && PAIRES.every(([, , uFr, uAr]) => [uFr, uAr].every(u => {
+      const b = (sm.match(new RegExp(`<url><loc>https://comptes\\.clicvia\\.com/${u}</loc>([\\s\\S]*?)</url>`)) || [, ""])[1];
+      return [["fr", uFr], ["ar", uAr], ["x-default", uFr]].every(([hl, x]) => b.includes(`<xhtml:link rel="alternate" hreflang="${hl}" href="https://comptes.clicvia.com/${x}"/>`));
+    })));
   const man = JSON.parse(lire("ar/manifest.webmanifest"));
   check("installation en arabe : ar/manifest.webmanifest (lang ar, rtl, start_url ./, icônes à la racine)", man.lang === "ar" && man.dir === "rtl" && man.start_url === "./" && man.icons.every(i => existsSync(join(root, "ar", i.src))));
   check("service worker : la page arabe est en réseau d'abord, gardée pour hors connexion", /"ar\/"/.test(lire("sw.js")) && /PORTEE \+ "ar\/"/.test(lire("sw.js")));

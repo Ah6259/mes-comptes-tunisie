@@ -120,3 +120,10 @@ fiscales et l'abattement sur les loyers sur les textes officiels ; Search Consol
   rappels » plus jamais coupé par « … » au téléphone (il passe à la ligne) ; liens du pied de page en bloc avec 10 px de marge (≈ 37 px à toucher au lieu de 18,
   plus aucun lien posé sur celui de la ligne d'en dessous). Bloc « DESIGN.1 » de fin d'assets/style.css ; 2 tests « DESIGN.1 » dans tools/test_site.mjs (vérifiés
   par sabotage). Version 20261205a (index.html, a-propos, video, ar/, sw.js). Contrôle `audit_accueils.mjs` (projets-ahmed) : 0 défaut, FR et AR.
+
+## 10/12/2026 — LANGUES.LIENS (Bing montrait la page d'une langue aux recherches de l'autre, vu sur Documents)
+- Manquait : `<meta http-equiv="content-language">` sur les 4 pages ; titre de l'accueil à 66 caractères (> 60).
+- Réparé : `index.html` et `a-propos/index.html` (content-language fr, titre « Mes comptes : revenus, dépenses, impôt et rappels », bouton de langue
+  avec `rel="alternate"`), `tools/construire_ar.py` (content-language ar dans COMMUN, même titre, `rel="alternate"` sur le bouton arabe).
+- Test qui bloque (vérifié par sabotage) : contrôles « LANGUES.LIENS » de `tools/test_site.mjs` (content-language, lien `<a hreflang rel="alternate">`,
+  titre ≤ 60 / 70 en arabe, description 40-155, plan avec xhtml:link fr / ar / x-default) ; contrôle en ligne : `outils visibilite/liens_langues.py comptes`.
