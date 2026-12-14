@@ -591,6 +591,8 @@
     st.textContent = T("Envoi…", "جارٍ الإرسال…");
     try { const r = await fetch("https://formspree.io/f/mwlpakqj", { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify({ site: "Mes comptes", page: T("plus", "plus (ar)"), message: msg, email: mail }) });
       if (!r.ok) throw 0;
+      // § 87 (14/12/2026) : chaque envoi au Formspree commun (limite de 50 par mois) compté dans GoatCounter (tableau de bord)
+      try { if (window.goatcounter && typeof window.goatcounter.count === "function") window.goatcounter.count({ path: "envoi-avis@comptes", title: "Avis envoyé (Formspree)", event: true }); } catch (x) {}
       f.reset(); st.textContent = "";
       const b = $("avis-merci"), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
       b.innerHTML = T('<p class="avis-merci-titre">✅ Merci ! Votre avis a bien été envoyé.</p><p>Nous l’avons bien reçu et nous vous répondrons à l’adresse : <b>', '<p class="avis-merci-titre">✅ شكرًا! وصلنا رأيك.</p><p>استلمناه وسنردّ عليك على العنوان: <b dir="ltr">') + esc(mail) +
