@@ -1,4 +1,4 @@
-/* clicvia-ds — design system COMMUN de clicvia.com et de tous ses sites (règle § 89, 15/12/2026). Version 2026-12-15a.
+/* clicvia-ds — design system COMMUN de clicvia.com et de tous ses sites (règle § 91, 15/12/2026). Version 2026-12-15a.
    NE PAS MODIFIER DANS UN SITE : copie faite par « outils communs/design-system/synchroniser.py » (projets-ahmed) ; on l'améliore là-bas.
    Le système unifie la FORME (police, tailles, espaces, arrondis, ombres, boutons, cartes, champs, en-tête, pied, langues) ;
    chaque site garde SA couleur d'identité : il définit --p (et si besoin --p-fonce, --p-clair, --sur-p) dans SON style.css.
@@ -41,6 +41,10 @@
   --ds-or-texte:#F2B33D;--ds-ok:#5CCB84;--ds-ok-clair:#163525;--ds-erreur:#F07C6E;--ds-erreur-clair:#3D1C19;--ds-attention:#F0A64B;--ds-attention-clair:#3A2A14;
   --ds-info:#7DB3F0;--ds-info-clair:#16283D;--ds-focus:#8DB8F2;
   --ds-ombre-1:0 1px 2px rgba(0,0,0,.3);--ds-ombre-2:0 1px 2px rgba(0,0,0,.3),0 16px 36px -16px rgba(0,0,0,.7)}}
+
+/* .ds-teinte : une partie de page qui prend une AUTRE couleur d'identité (style="--p:#…") ; nuances calculées seules */
+.ds-teinte{--ds-p:var(--p);--ds-p-fonce:color-mix(in srgb,var(--p) 78%,#000);--ds-p-clair:color-mix(in srgb,var(--p) 13%,#fff);--ds-sur-p:#fff}
+@media (prefers-color-scheme:dark){.ds-teinte{--ds-p:color-mix(in srgb,var(--p) 55%,#fff);--ds-p-fonce:color-mix(in srgb,var(--p) 40%,#fff);--ds-p-clair:color-mix(in srgb,var(--p) 30%,#111A25);--ds-sur-p:#0A111A}}
 
 /* base commune (douce : ne touche ni les couleurs du site ni sa mise en page) */
 .ds,.ds body{font-family:var(--ds-police);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}

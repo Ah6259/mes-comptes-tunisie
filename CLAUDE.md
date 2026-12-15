@@ -127,9 +127,9 @@ fiscales et l'abattement sur les loyers sur les textes officiels ; Search Consol
   avec `rel="alternate"`), `tools/construire_ar.py` (content-language ar dans COMMUN, même titre, `rel="alternate"` sur le bouton arabe).
 - Test qui bloque (vérifié par sabotage) : contrôles « LANGUES.LIENS » de `tools/test_site.mjs` (content-language, lien `<a hreflang rel="alternate">`,
   titre ≤ 60 / 70 en arabe, description 40-155, plan avec xhtml:link fr / ar / x-default) ; contrôle en ligne : `outils visibilite/liens_langues.py comptes`.
-- **15/12/2026 — SITE PILOTE du design system commun clicvia-ds (règle commune § 89)** : `assets/clicvia-ds/` (clicvia-ds.css + polices
+- **15/12/2026 — SITE PILOTE du design system commun clicvia-ds (règle commune § 91)** : `assets/clicvia-ds/` (clicvia-ds.css + polices
   Figtree / Noto Kufi Arabic hébergées ici, plus de Google Fonts : CSP `font-src 'self'`) est une COPIE faite par
   `outils communs/design-system/synchroniser.py` de projets-ahmed : ne jamais la modifier ici. `<html class="ds">`, chargé avant style.css.
   La couleur d'identité reste celle du site (`--p` = vert dinar dans `:root` de style.css). Police commune pour titres, texte et chiffres
-  (chiffres en colonnes), arrondis / ombres / boutons 44 px du système. Test « clicvia-ds (§ 89) » dans test_site.mjs (119 vérifications).
+  (chiffres en colonnes), arrondis / ombres / boutons 44 px du système. Test « clicvia-ds (§ 91) » dans test_site.mjs (119 vérifications).
   Lighthouse mobile (local) : accueil 96 -> 99, page arabe 89 -> 97 (LCP 3,5 s -> 1,8 s).

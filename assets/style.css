@@ -4,7 +4,7 @@
   --dinar:#0E6B5C; --dinar-fonce:#0A5246; --dinar-clair:#DCEFE9; --or:#92600F; --or-vif:#F2B33D; --or-clair:#FBF0DA;
   --ok:#157538; --ok-clair:#E1F4E7; --attention:#A14A08; --attention-clair:#FDEFD9; --retard:#B42318; --retard-clair:#FCE5E2;
   --info:#1D5FA8; --info-clair:#E3EDF9; --gris-clair:#EEF1F0; --ombre:var(--ds-ombre-1);
-  /* clicvia-ds (§ 89, 15/12/2026) : police, échelle, arrondis et ombres communs à tous les sites Clicvia ; couleur d'identité du site = --p */
+  /* clicvia-ds (§ 91, 15/12/2026) : police, échelle, arrondis et ombres communs à tous les sites Clicvia ; couleur d'identité du site = --p */
   --p:#0E6B5C; --p-fonce:#0A5246; --p-clair:#DCEFE9; --p-sombre:#4FC2A8; --p-fonce-sombre:#3BA88F; --p-clair-sombre:#163833; --sur-p-sombre:#0E191D;
   --titre:var(--ds-police); --texte:var(--ds-police); --chiffres:var(--ds-police);
   color-scheme:light;
@@ -254,7 +254,7 @@ html[lang="ar"] input.num{text-align:right}
 @media (max-width:420px){.logo .petit{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}}
 .pied a{display:inline-block;padding:10px 0;line-height:1.3}
 
-/* clicvia-ds (§ 89, 15/12/2026) : titres et chiffres avec la police commune (Figtree / Noto Kufi Arabic), chiffres en colonnes */
+/* clicvia-ds (§ 91, 15/12/2026) : titres et chiffres avec la police commune (Figtree / Noto Kufi Arabic), chiffres en colonnes */
 h1,h2,h3{letter-spacing:-.015em}
 .num{font-variant-numeric:tabular-nums lining-nums}
 /* clicvia-ds : au téléphone, le nom du site reste entier à côté des boutons de 44 px (Figtree est un peu plus large que l'ancienne police) */
