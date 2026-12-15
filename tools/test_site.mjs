@@ -42,8 +42,9 @@ const remplir = (w, form, v) => { for (const [k, x] of Object.entries(v)) form.e
 const html = lire("index.html");
 check("index : CSP sans script en ligne, noai, referrer, pas de traduction auto", /http-equiv="Content-Security-Policy"/.test(html) && /noai, noimageai/.test(html) && /strict-origin-when-cross-origin/.test(html)
   && /<html lang="fr" translate="no"[^>]*>/.test(html) && /name="google" content="notranslate"/.test(html) && !/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>/.test(html) && !/\son[a-z]+=/i.test(html));
-check("index : même ?v= pour style, app et protection ; sw.js le connaît", (() => { const v = [...html.matchAll(/\?v=(\w+)/g)].map(m => m[1]); const sw = lire("sw.js");
-  return v.length === 3 && new Set(v).size === 1 && sw.includes(v[0]); })());
+check("index : même ?v= pour clicvia-ds, style, app et protection ; sw.js le connaît", (() => { const v = [...html.matchAll(/\?v=(\w+)/g)].map(m => m[1]); const sw = lire("sw.js");
+  return v.length === 4 && new Set(v).size === 1 && sw.includes(v[0]); })());
+check("clicvia-ds (§ 89) : design system commun chargé avant style.css, police hébergée dans le site (plus de Google Fonts), <html class=\"ds\">", /<link rel="stylesheet" href="assets\/clicvia-ds\/clicvia-ds\.css\?v=\w+">\n<link rel="stylesheet" href="assets\/style\.css/.test(html) && !/fonts\.(googleapis|gstatic)/.test(html) && /<html [^>]*class="ds"/.test(html) && existsSync(join(root, "assets/clicvia-ds/fonts/figtree-latin.woff2")) && /--p:#/.test(lire("assets/style.css")));
 check("installation : manifeste, icônes 192/512/maskable/180, service worker", ["manifest.webmanifest", "sw.js", "assets/icons/icon-192.png", "assets/icons/icon-512.png", "assets/icons/icon-maskable-512.png", "assets/icons/icon-180.png", "assets/og-image-v1.jpg"].every(f => existsSync(join(root, f)))
   && JSON.parse(lire("manifest.webmanifest")).id === "/");
 check("vie privée : app.js n'envoie rien ailleurs que « Votre avis » (Formspree) ; aucune donnée dans le dépôt", (lire("assets/app.js").match(/fetch\(/g) || []).length === 1 && /fetch\("https:\/\/formspree\.io/.test(lire("assets/app.js")));

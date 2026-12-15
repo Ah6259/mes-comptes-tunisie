@@ -37,8 +37,8 @@ COMMUN = [
 ]
 
 ACCUEIL = [
-    ('<html lang="fr" translate="no" data-langue-fixe="fr" data-autre-langue="ar/" data-racine="">',
-     '<html lang="ar" dir="rtl" translate="no" data-langue-fixe="ar" data-autre-langue="../" data-racine="../">'),
+    ('<html lang="fr" translate="no" data-langue-fixe="fr" data-autre-langue="ar/" data-racine="" class="ds">',
+     '<html lang="ar" dir="rtl" translate="no" data-langue-fixe="ar" data-autre-langue="../" data-racine="../" class="ds">'),
     ("<title>Mes comptes : revenus, dépenses, impôt et rappels</title>",
      "<title>حساباتي: المداخيل والمصاريف والضريبة والتذكيرات (مجاني 3 أشهر)</title>"),
     ('<meta name="description" content="Notez vos loyers, salaire et dépenses (STEG, SONEDE, école, essence…), recevez les rappels sur le téléphone, calculez votre impôt. Gratuit 3 mois.">',
@@ -79,8 +79,8 @@ ACCUEIL = [
 ]
 
 A_PROPOS = [
-    ('<html lang="fr" translate="no" data-langue-fixe="fr" data-autre-langue="../ar/a-propos/" data-racine="../">',
-     '<html lang="ar" dir="rtl" translate="no" data-langue-fixe="ar" data-autre-langue="../../a-propos/" data-racine="../../">'),
+    ('<html lang="fr" translate="no" data-langue-fixe="fr" data-autre-langue="../ar/a-propos/" data-racine="../" class="ds">',
+     '<html lang="ar" dir="rtl" translate="no" data-langue-fixe="ar" data-autre-langue="../../a-propos/" data-racine="../../" class="ds">'),
     ("<title>Comment fonctionne le site ? – Mes comptes</title>", "<title>كيف يعمل الموقع؟ – حساباتي</title>"),
     ('<meta name="description" content="Comment fonctionne Mes comptes : revenus, dépenses, impôt, projets, facture STEG ou SONEDE partagée, alarmes sur le téléphone. Gratuit 3 mois.">',
      '<meta name="description" content="كيف يعمل موقع حساباتي: المداخيل، المصاريف، الضريبة، المشاريع، تقسيم فاتورة الستاغ أو الصوناد، المنبّهات في الهاتف. مجاني لمدة 3 أشهر.">'),
@@ -114,6 +114,8 @@ def bouton(s, href, page):
 
 
 def police(s):
+    # 15/12/2026 (§ 89) : polices hébergées par clicvia-ds ; la page arabe précharge la police arabe (plus Google Fonts)
+    s = s.replace("clicvia-ds/fonts/figtree-latin.woff2", "clicvia-ds/fonts/noto-kufi-arabic.woff2")
     return re.sub(r'(fonts\.googleapis\.com/css2\?[^"]*?)(&display=swap)', lambda m: m.group(1) + POLICE_AR + m.group(2), s, count=1)
 
 

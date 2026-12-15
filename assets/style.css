@@ -3,10 +3,10 @@
   --fond:#EDF2F0; --carte:#FFFFFF; --encre:#13232A; --doux:#56686D; --ligne:#D3DEDA;
   --dinar:#0E6B5C; --dinar-fonce:#0A5246; --dinar-clair:#DCEFE9; --or:#92600F; --or-vif:#F2B33D; --or-clair:#FBF0DA;
   --ok:#157538; --ok-clair:#E1F4E7; --attention:#A14A08; --attention-clair:#FDEFD9; --retard:#B42318; --retard-clair:#FCE5E2;
-  --info:#1D5FA8; --info-clair:#E3EDF9; --gris-clair:#EEF1F0; --ombre:0 1px 2px rgba(19,35,42,.06),0 6px 18px rgba(19,35,42,.06);
-  --titre:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
-  --texte:"Source Sans 3","Segoe UI",system-ui,sans-serif;
-  --chiffres:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --info:#1D5FA8; --info-clair:#E3EDF9; --gris-clair:#EEF1F0; --ombre:var(--ds-ombre-1);
+  /* clicvia-ds (§ 89, 15/12/2026) : police, échelle, arrondis et ombres communs à tous les sites Clicvia ; couleur d'identité du site = --p */
+  --p:#0E6B5C; --p-fonce:#0A5246; --p-clair:#DCEFE9; --p-sombre:#4FC2A8; --p-fonce-sombre:#3BA88F; --p-clair-sombre:#163833; --sur-p-sombre:#0E191D;
+  --titre:var(--ds-police); --texte:var(--ds-police); --chiffres:var(--ds-police);
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root{
@@ -27,17 +27,17 @@ a{color:var(--dinar)}
 .doux{color:var(--doux)}.petit{font-size:.86rem}.gras{font-weight:700}
 .etiq{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--doux)}
 button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--dinar);outline-offset:2px}
+:focus-visible{outline:3px solid var(--ds-focus);outline-offset:2px}
 
 /* en-tête */
-.entete{position:sticky;top:0;z-index:6;background:var(--carte);border-bottom:1px solid var(--ligne);padding:10px 16px calc(10px) ;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.entete{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--carte) 92%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--ligne);padding:10px 16px calc(10px) ;padding-top:calc(10px + env(safe-area-inset-top,0px))}
 .entete-in{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
 .logo img{width:36px;height:36px;border-radius:10px;flex:none}
 .entete-droite{display:flex;align-items:center;gap:8px;flex:none}
-.partager{flex:none;border:1px solid var(--ligne);background:var(--carte);border-radius:999px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:var(--dinar)}.partager:hover{border-color:var(--dinar)}
+.partager{flex:none;border:1px solid var(--ligne);background:var(--carte);border-radius:999px;width:var(--ds-cible);height:var(--ds-cible);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:var(--dinar)}.partager:hover{border-color:var(--dinar)}
 .partager svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
-.puce-essai{font-size:.78rem;font-weight:700;background:var(--dinar-clair);color:var(--dinar);border-radius:99px;padding:4px 10px;white-space:nowrap;border:0;cursor:pointer}
+.puce-essai{font-size:var(--ds-t-xs);font-weight:700;background:var(--dinar-clair);color:var(--dinar);border-radius:var(--ds-r-rond);padding:4px 10px;min-height:32px;white-space:nowrap;border:0;cursor:pointer}
 
 .page{max-width:980px;margin:0 auto;padding-inline:16px;padding-block:16px 110px;display:grid;gap:16px}
 @media (min-width:860px){.page{padding-block:16px 48px}}
@@ -52,12 +52,12 @@ nav.onglets button[aria-current="true"]{color:var(--dinar);background:var(--dina
 @media (min-width:860px){nav.onglets{position:static;max-width:980px;margin:12px auto 0;border:1px solid var(--ligne);border-radius:16px;padding:6px}}
 
 /* blocs */
-.bloc{background:var(--carte);border:1px solid var(--ligne);border-radius:18px;padding:16px;display:grid;gap:12px;min-width:0;box-shadow:var(--ombre)}
+.bloc{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--ds-r-lg);padding:var(--ds-4);display:grid;gap:12px;min-width:0;box-shadow:var(--ombre)}
 .bloc-tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px}
 .grille{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .chiffres{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
-.chiffre{display:grid;gap:2px;padding:12px;border-radius:14px;background:var(--gris-clair)}
-.chiffre .num{font-size:1.25rem;font-weight:600}
+.chiffre{display:grid;gap:2px;padding:12px;border-radius:var(--ds-r);background:var(--gris-clair)}
+.chiffre .num{font-size:1.25rem;font-weight:700}
 .chiffre.plus .num{color:var(--ok)}.chiffre.moins .num{color:var(--retard)}.chiffre.cote .num{color:var(--or)}
 .note{font-size:.86rem;color:var(--doux);background:var(--gris-clair);border-radius:12px;padding:10px 12px;margin:0}
 .vide{color:var(--doux);padding:6px 2px;list-style:none}
@@ -82,7 +82,7 @@ nav.onglets button[aria-current="true"]{color:var(--dinar);background:var(--dina
 .telephone{display:grid;gap:8px;background:var(--dinar-clair);border-radius:14px;padding:12px}
 
 /* boutons */
-.btn{border:0;border-radius:12px;background:var(--dinar);color:#fff;font:700 .95rem var(--texte);padding:11px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn{border:0;border-radius:var(--ds-r);background:var(--dinar);color:#fff;font:700 var(--ds-t-base) var(--texte);min-height:var(--ds-cible);padding:10px 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 .btn:hover{background:var(--dinar-fonce)}
 .btn.large{width:100%}
 .btn-clair{background:var(--gris-clair);color:var(--encre)}
@@ -177,7 +177,7 @@ tr.groupe .resume{font:500 .84rem var(--texte);color:var(--doux)}
 .vue{display:grid;gap:16px}
 @media (prefers-reduced-motion:no-preference){.vue{animation:apparait .18s ease-out}}
 @keyframes apparait{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
-.pied{max-width:980px;margin:0 auto;padding:8px 16px 120px;font-size:.82rem;color:var(--doux);display:grid;gap:4px}
+.pied{max-width:980px;margin:var(--ds-8) auto 0;padding:var(--ds-4) 16px 120px;border-top:1px solid var(--ligne);font-size:var(--ds-t-sm);color:var(--doux);display:grid;gap:4px}
 @media (min-width:860px){.pied{padding-bottom:32px}}
 
 /* bouton de paiement commun à tous les sites d'Ahmed (réservé au futur abonnement) */
@@ -224,13 +224,13 @@ tr.groupe .resume{font:500 .84rem var(--texte);color:var(--doux)}
 
 /* UNE ADRESSE PAR LANGUE (21/11/2026) : bouton de langue (vrai lien vers l'autre adresse) et page arabe (/ar/, de droite à gauche).
    Le mot entier (« العربية » / « Français ») sur un écran large, l'initiale (« ع » / « Fr ») sur téléphone. */
-.langue-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 10px;border:1px solid var(--ligne);border-radius:999px;background:var(--carte);color:var(--dinar);font-weight:700;font-size:.9rem;text-decoration:none;white-space:nowrap}
+.langue-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:var(--ds-cible);height:var(--ds-cible);padding:0 12px;border:1px solid var(--ligne);border-radius:999px;background:var(--carte);color:var(--dinar);font-weight:700;font-size:.9rem;text-decoration:none;white-space:nowrap}
 .langue-btn:hover{border-color:var(--dinar)}
-.langue-btn[lang="ar"]{font-family:"Noto Sans Arabic","Segoe UI",system-ui,sans-serif}
-.langue-btn[lang="fr"]{font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif}
+.langue-btn[lang="ar"]{font-family:var(--ds-police-ar)}
+.langue-btn[lang="fr"]{font-family:var(--ds-police)}
 .langue-btn .lb-court{display:none}
 @media (max-width:560px){.langue-btn{padding:0 8px}.langue-btn .lb-long{display:none}.langue-btn .lb-court{display:inline}}
-html[lang="ar"]{--titre:"Noto Sans Arabic","Segoe UI",system-ui,sans-serif;--texte:"Noto Sans Arabic","Segoe UI",system-ui,sans-serif}
+html[lang="ar"]{--titre:var(--ds-police-ar);--texte:var(--ds-police-ar)}
 html[lang="ar"] body *{letter-spacing:0!important}
 html[lang="ar"] .etiq{text-transform:none;font-size:.8rem}
 /* champs de chiffres, téléphone et e-mail : de gauche à droite ; les montants affichés sont isolés par app.js (iso()) */
@@ -253,3 +253,12 @@ html[lang="ar"] input.num{text-align:right}
    liens du pied de page : au moins 24 px à toucher et plus aucun lien posé sur celui de la ligne d'en dessous. */
 @media (max-width:420px){.logo .petit{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.2}}
 .pied a{display:inline-block;padding:10px 0;line-height:1.3}
+
+/* clicvia-ds (§ 89, 15/12/2026) : titres et chiffres avec la police commune (Figtree / Noto Kufi Arabic), chiffres en colonnes */
+h1,h2,h3{letter-spacing:-.015em}
+.num{font-variant-numeric:tabular-nums lining-nums}
+/* clicvia-ds : au téléphone, le nom du site reste entier à côté des boutons de 44 px (Figtree est un peu plus large que l'ancienne police) */
+@media (max-width:420px){.entete{padding-inline:12px}.entete-droite{gap:4px}.logo h1{font-size:1.02rem;letter-spacing:-.02em}.puce-essai{padding:4px 7px}}
+/* rangée de filtres (Cash / Par internet / Revenus) : pastilles à leur hauteur, jamais étirées par la carte voisine plus haute (vu à 1440 px) */
+.sous{align-content:flex-start;align-items:center}
+.sous button{min-height:40px}
