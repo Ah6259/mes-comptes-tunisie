@@ -119,6 +119,43 @@ def police(s):
     return re.sub(r'(fonts\.googleapis\.com/css2\?[^"]*?)(&display=swap)', lambda m: m.group(1) + POLICE_AR + m.group(2), s, count=1)
 
 
+# § 73 (16/12/2026, robot liens-sites de projets-ahmed) : un lien vers un AUTRE de nos sites = même langue que la page.
+# Documents : arabe à la racine, français sous /fr/ ; les autres : arabe sous /ar/ ; annuaires : accueil, gouvernorats, métiers seulement.
+_AR_SOUS_AR = {"clicvia.com", "immobilier.clicvia.com", "prix-eau.clicvia.com", "hygiene.clicvia.com", "concours.clicvia.com",
+               "appels-offres.clicvia.com", "tendances.clicvia.com", "code.clicvia.com", "outils.clicvia.com", "voiture.clicvia.com",
+               "comptes.clicvia.com", "eau.clicvia.com"}
+_ANNUAIRES = {"pros.clicvia.com", "auto-ecoles.clicvia.com", "avocats.clicvia.com", "comptables.clicvia.com", "mariage.clicvia.com",
+              "entreprises.clicvia.com"}
+
+
+def lien_langue(url, langue, ici=""):
+    import re as _re
+    import urllib.parse as _up
+    u = _up.urlsplit(url)
+    if u.scheme != "https" or u.netloc == ici or u.query:
+        return url
+    p = u.path or "/"
+    a, f = p.startswith("/ar/"), p.startswith("/fr/")
+    if u.netloc == "documents.clicvia.com":
+        if langue == "fr" and not f:
+            p = "/fr" + (p[3:] if a else p)
+        elif langue == "ar" and f:
+            p = p[3:] or "/"
+    elif u.netloc in _AR_SOUS_AR or (u.netloc in _ANNUAIRES and _re.match(r"^/(?:ar/)?(?:(?:gouvernorat|metier|chiffres)/.*)?$", p)):
+        if langue == "ar" and not a:
+            p = "/ar" + p
+        elif langue == "fr" and a:
+            p = p[3:] or "/"
+    else:
+        return url
+    return _up.urlunsplit((u.scheme, u.netloc, p, "", u.fragment))
+
+
+def liens_meme_langue(page, langue, ici=""):
+    import re as _re
+    return _re.sub(r'(<a\b[^>]*?\shref=")(https://[^"]+)"', lambda m: m.group(1) + lien_langue(m.group(2), langue, ici) + '"', page)
+
+
 def lire(p):
     with open(os.path.join(RACINE, p), encoding="utf-8") as f:
         return f.read()
@@ -130,7 +167,7 @@ def accueil():
     s = bouton(s, "../", "index.html")
     # fichiers communs : un dossier plus haut (le manifeste arabe est ar/manifest.webmanifest, à côté de la page)
     s = s.replace('"assets/', '"../assets/')
-    return police(s)
+    return liens_meme_langue(police(s), "ar", "comptes.clicvia.com")
 
 
 def a_propos():
@@ -142,7 +179,7 @@ def a_propos():
     s, n = re.subn(r"<main class=\"page page-ap\">.*?</main>", lambda m: corps, s, flags=re.S)
     if n != 1:
         sys.exit("construire_ar : <main> absent de a-propos/index.html")
-    return police(s)
+    return liens_meme_langue(police(s), "ar", "comptes.clicvia.com")
 
 
 PAGES = {"ar/index.html": accueil, "ar/a-propos/index.html": a_propos}
