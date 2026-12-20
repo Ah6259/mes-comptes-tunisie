@@ -47,7 +47,7 @@ check("index : même ?v= pour clicvia-ds, style, app et protection ; sw.js le co
 check("clicvia-ds (§ 91) : design system commun chargé avant style.css, police hébergée dans le site (plus de Google Fonts), <html class=\"ds\">", /<link rel="stylesheet" href="assets\/clicvia-ds\/clicvia-ds\.css\?v=\w+">\n<link rel="stylesheet" href="assets\/style\.css/.test(html) && !/fonts\.(googleapis|gstatic)/.test(html) && /<html [^>]*class="ds"/.test(html) && existsSync(join(root, "assets/clicvia-ds/fonts/figtree-latin.woff2")) && /--p:#/.test(lire("assets/style.css")));
 check("installation : manifeste, icônes 192/512/maskable/180, service worker", ["manifest.webmanifest", "sw.js", "assets/icons/icon-192.png", "assets/icons/icon-512.png", "assets/icons/icon-maskable-512.png", "assets/icons/icon-180.png", "assets/og-image-v1.jpg"].every(f => existsSync(join(root, f)))
   && JSON.parse(lire("manifest.webmanifest")).id === "/");
-check("vie privée : app.js n'envoie rien ailleurs que « Votre avis » (Formspree) ; aucune donnée dans le dépôt", (lire("assets/app.js").match(/fetch\(/g) || []).length === 1 && /fetch\("https:\/\/formspree\.io/.test(lire("assets/app.js")));
+check("vie privée : app.js n'envoie rien ailleurs que « Votre avis » (service d'e-mails Clicvia -> comptes@, Formspree en secours) ; aucune donnée dans le dépôt", (lire("assets/app.js").match(/fetch\(/g) || []).length === 1 && /envoi\("https:\/\/api-email\.clicvia\.com\/message", \{ site: "comptes"/.test(lire("assets/app.js")) && /envoi\("https:\/\/formspree\.io/.test(lire("assets/app.js")));
 check("« Gratuit 3 mois » annoncé dès la page (titre, description)", /gratuit 3 mois/i.test(html) && /Gratuit 3 mois/.test(html));
 
 // ---- 2. premier lancement

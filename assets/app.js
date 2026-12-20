@@ -589,7 +589,11 @@
     if (!msg) { st.textContent = T("Écrivez votre message avant d'envoyer.", "اكتب رسالتك قبل الإرسال."); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { st.textContent = T("Écrivez votre adresse e-mail (obligatoire) pour que nous puissions vous répondre.", "اكتب بريدك الإلكتروني (إجباري) حتى نتمكّن من الردّ عليك."); f.elements.email.focus(); return; }
     st.textContent = T("Envoi…", "جارٍ الإرسال…");
-    try { const r = await fetch("https://formspree.io/f/mwlpakqj", { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify({ site: "Mes comptes", page: T("plus", "plus (ar)"), message: msg, email: mail }) });
+    // § 86.5 (20/12/2026) : d'abord le service d'e-mails Clicvia -> comptes@clicvia.com ; Formspree seulement en secours
+    const envoi = (url, corps) => fetch(url, { method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify(corps) }).catch(() => null);
+    try { let r = await envoi("https://api-email.clicvia.com/message", { site: "comptes", email: mail, message: msg, page: location.href.split("#")[0], _gotcha: "" });
+      if (!r || !r.ok) r = await envoi("https://formspree.io/f/mwlpakqj", { site: "Mes comptes", page: T("plus", "plus (ar)"), message: msg, email: mail });
+      if (!r) throw 0;
       if (!r.ok) throw 0;
       // § 87 (14/12/2026) : chaque envoi au Formspree commun (limite de 50 par mois) compté dans GoatCounter (tableau de bord)
       try { if (window.goatcounter && typeof window.goatcounter.count === "function") window.goatcounter.count({ path: "envoi-avis@comptes", title: "Avis envoyé (Formspree)", event: true }); } catch (x) {}
