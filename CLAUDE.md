@@ -133,3 +133,4 @@ fiscales et l'abattement sur les loyers sur les textes officiels ; Search Consol
   La couleur d'identité reste celle du site (`--p` = vert dinar dans `:root` de style.css). Police commune pour titres, texte et chiffres
   (chiffres en colonnes), arrondis / ombres / boutons 44 px du système. Test « clicvia-ds (§ 91) » dans test_site.mjs (119 vérifications).
   Lighthouse mobile (local) : accueil 96 -> 99, page arabe 89 -> 97 (LCP 3,5 s -> 1,8 s).
+- **24/12/2026 — cloche d'alerte (§ 19, Ahmed : « la cloche de l'alerte doit bouger, dans tous les sites »)** : la cloche secoue EN CONTINU (`cloche-secoue`, 2,6 s, sans fin ; immobile seulement avec « réduire les animations ») ; test qui bloque dans tools/test_site.mjs.

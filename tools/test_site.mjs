@@ -200,7 +200,7 @@ check("« Gratuit 3 mois » annoncé dès la page (titre, description)", /gratui
 }
 
 // 16/10/2026 — règle commune d'Ahmed : toute cloche d'alerte VIBRE (secousses, immobile si « réduire les animations »)
-check("cloche d'alerte qui vibre (.cloche, règle commune)", /\.cloche\{[^}]*animation:cloche-secoue/.test(lire("assets/style.css"))
+check("cloche d'alerte qui vibre (.cloche, règle commune)", /\.cloche\{[^}]*animation:cloche-secoue[^}]*infinite/.test(lire("assets/style.css"))
   && /prefers-reduced-motion:reduce\)\{\.cloche\{animation:none/.test(lire("assets/style.css")));
 
 // 25/10/2026 (RÈGLE d'Ahmed, règle commune § 44 : « la page Comment fonctionne le site doit être mise à jour chaque fois qu'on modifie
